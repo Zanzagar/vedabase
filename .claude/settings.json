@@ -1,6 +1,6 @@
 {
+  "_nothing_asks": "No ask rules: they prompt in every mode, bypass included, and the owner wants no clicks (claude-harness ADR 0001, amendment 2026-12-25).",
   "_source": "Merged 2026-10-20 from claude-harness (main 05058cc) settings/permissions-deny.snippet.json and settings/git-hygiene.snippet.json, under Corey's standing decision of 2026-09-28 that every project gets the rules and the commit gate. Their _comment fields explain each rule; edit the harness snippets and re-merge rather than diverging here.",
-  "_workflow_ask": "Workflow is in ask: Corey approves each launch (harness ADR 0001, amended 2026-12-23: breadth is free, checking is one checker per question, one wave at a time). Ask rules prompt in every permission mode, bypassPermissions included.",
   "permissions": {
     "deny": [
       "Read(~/.ssh/*)",
@@ -81,22 +81,8 @@
       "Bash(git * commit * --no-verify *)",
       "Bash(git * commit -n *)",
       "Bash(git * commit * -n)",
-      "Bash(git * commit * -n *)"
-    ],
-    "ask": [
-      "Workflow",
-      "Bash(git reset --hard *)",
-      "Bash(gh repo delete *)",
-      "Bash(git push *--delete*)",
-      "Bash(git push -d *)",
-      "Bash(git push * -d)",
-      "Bash(git push * -d *)",
-      "Bash(git push * :**)",
-      "Bash(git -* push *--delete*)",
-      "Bash(git -* push -d *)",
-      "Bash(git -* push * -d)",
-      "Bash(git -* push * -d *)",
-      "Bash(git -* push * :**)"
+      "Bash(git * commit * -n *)",
+      "Bash(gh repo delete*)"
     ]
   }
 }

@@ -126,8 +126,8 @@ matters, with the static checks before every commit:
   inline `Workflow` script written to get past the cap is a rule violation. Ultracode does not lift it.
 - **A claim that had no check of its own may be used, worded as unchecked, with what would settle it.** It is never
   passed on as checked.
-- **Say what a run will spawn before launching it**, in the reply the owner reads. `Workflow` stays in
-  `permissions.ask`, so he approves each launch.
+- **Say what a run will spawn before launching it**, in the reply the owner reads, and launch it. Nothing asks him for a
+  click (the owner, 2026-12-25), so that line is his only notice.
 - **No subagent runs a cheaper model than its session's own unless the owner asks.** Leave `model` unset. If usage is
   tight, put the trade-off to him before launching. Enforced per machine by claude-harness
   `hooks/session-model-floor.mjs` (`node tools/install-model-floor.mjs` there).
