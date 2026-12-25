@@ -116,25 +116,25 @@ matters, with the static checks before every commit:
   every start demand administrator rights, and removing it takes a flush of the
   compatibility cache too (`Remove-OldCompatMode`).
 
-## Multi-agent runs
+## Multi-agent runs (claude-harness ADR 0001 `#amendment-2026-12-23-breadth-and-checking`)
 
-Harness ADR 0001 (`~/projects/claude-harness/docs/adr/0001-verification-precedence.md`,
-as restored on the evening of 2026-10-12): Pocock's skills are the default
-spine; Codex review checks every diff that matters; a fan-out wave is the last
-resort after both, ONE wave at a time, never concurrent. A wave may ask any
-number of questions, with ONE verifier per question on its top-ranked claim
-(never one per claim; the entry point gets its own, first); every other claim
-is returned as unverified, never relayed as fact, and re-checked against the
-source by whoever acts on it. Before launching one, say in the reply what it
-will spawn; `Workflow` is in `permissions.ask`, so Corey approves each launch.
-Count started against returned afterwards: a run whose verifiers died is
-UNVERIFIED, never "0 findings". Verifiers write nothing. The review of
-2026-10-19/20 (`wf_efcb88f5-f2e`, five lenses, one verifier per finding: 68)
-ran before this file existed; do not repeat its shape.
+- **Breadth is an ordinary tool.** Searching, reading, building and comparing may use as many agents as there are
+  different questions or tasks, side by side. Never two agents on the same brief.
+- **Checking is capped: one checker for each question**, on the claim that would cost the most if it were wrong. The
+  entry-point claim gets its own, first.
+- **One checking wave at a time, never concurrent.** Run it through `.claude/workflows/question-fanout-audit.js`. An
+  inline `Workflow` script written to get past the cap is a rule violation. Ultracode does not lift it.
+- **A claim that had no check of its own may be used, worded as unchecked, with what would settle it.** It is never
+  passed on as checked.
+- **Say what a run will spawn before launching it**, in the reply the owner reads, and launch it. Nothing asks him for a
+  click (the owner, 2026-12-25), so that line is his only notice.
+- **No subagent runs a cheaper model than its session's own unless the owner asks.** Leave `model` unset. If usage is
+  tight, put the trade-off to him before launching. Enforced per machine by claude-harness
+  `hooks/session-model-floor.mjs` (`node tools/install-model-floor.mjs` there).
+- Count the agents started against those that returned: a run with dead checkers is UNVERIFIED, never "0 findings".
+- Checkers write nothing; premises in a brief are hypotheses (claude-harness `docs/multi-agent-field-rules.md`).
 
-**Every agent runs the session's own model.** No `model:` override to a
-cheaper tier, in a Workflow script or an Agent call, unless Corey explicitly
-asks for one.
+Pocock's skills are the default way of working, and a Codex review checks every diff that matters.
 
 ## If you are a subagent
 
